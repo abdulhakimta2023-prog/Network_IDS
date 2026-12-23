@@ -1,0 +1,73 @@
+# Python virtual environments & caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Testing & tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+
+# Logs & temporary files
+*.log
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# SQLite temporary journal / WAL / SHM files
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Large raw / intermediate datasets and binary memmaps
+# (Keeps data/manifests/, processed metadata/JSON, and all models/reports/experiments)
+data/raw/
+data/interim/
+data/processed/cicids2017/internal_validation/*.dat
+data/processed/cicids2017/log_robust_internal/*.dat
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# GitHub publishing exclusions - local datasets and generated data
+data/manifests/cicids2017/*.sqlite
+data/manifests/cicids2017/*.csv
+data/processed/
+backups/
+
+# Local application database
+backend/alerts.db
+
+# Packet captures
+*.pcap
+*.pcapng
+
+# Local backups
+*.bak
+
+# Generated internal-validation row indexes
+data/manifests/cicids2017/internal_validation/*.int64

@@ -1,0 +1,61 @@
+﻿{
+    "experiment":  "Network_IDS_Step_20K_Model_Selection",
+    "decision_date":  "2026-12-22",
+    "selection_basis":  "Step 20K grouped CV and Thursday external validation",
+    "primary_operating_policy":  "Thursday benign FPR target 2.0 percent",
+    "threshold_origin":  "validation_derived_from_thursday_benign_only",
+    "model_refit_on_thursday":  false,
+    "hyperparameter_tuning_on_thursday":  false,
+    "friday_test_used":  false,
+    "friday_test_status":  "UNTOUCHED",
+    "primary_model":  "primary_linear_kernel_svc",
+    "secondary_model":  "secondary_linear_svm",
+    "independent_anomaly_model":  "independent_one_class_svm",
+    "models":  [
+                   {
+                       "name":  "primary_linear_kernel_svc",
+                       "original_path":  "artifacts\\models\\step20k_kernel_fair\\linear_kernel_svc_candidate.joblib",
+                       "frozen_path":  "artifacts\\models\\step20k_frozen\\primary_linear_kernel_svc.joblib",
+                       "sha256":  "6A4FB4DA66D2006761B3B8AD976F7D6A9AB6F3E552F32A5086C2E572AC985E2D",
+                       "threshold":  -1.0183340074776415,
+                       "prediction_rule":  "decision_function \u003e threshold predicts attack",
+                       "thursday_recall":  0.91787,
+                       "thursday_precision":  0.1889,
+                       "thursday_f1":  0.3134,
+                       "thursday_fpr":  0.019998,
+                       "grouped_cv_average_precision":  0.995497
+                   },
+                   {
+                       "name":  "secondary_linear_svm",
+                       "original_path":  "artifacts\\models\\step20k_grouped_cv\\linear_svm_cv_candidate.joblib",
+                       "frozen_path":  "artifacts\\models\\step20k_frozen\\secondary_linear_svm.joblib",
+                       "sha256":  "A000AFEDCBDEE52C5321AC4045DEE250998F1882A57B189CA795B06E887932C5",
+                       "threshold":  -0.7234323098512272,
+                       "prediction_rule":  "decision_function \u003e threshold predicts attack",
+                       "thursday_recall":  0.8403,
+                       "thursday_precision":  0.1758,
+                       "thursday_f1":  0.2907,
+                       "thursday_fpr":  0.019998,
+                       "grouped_cv_average_precision":  0.996602
+                   },
+                   {
+                       "name":  "independent_one_class_svm",
+                       "original_path":  "artifacts\\models\\step20k_one_class_svm\\one_class_svm_candidate.joblib",
+                       "frozen_path":  "artifacts\\models\\step20k_frozen\\independent_one_class_svm.joblib",
+                       "sha256":  "306E4ED0D506957EAFAE27A15124224F4B321CD4AFC6953D933F73E5E4BB6E73",
+                       "threshold":  -0.17796164135934323,
+                       "prediction_rule":  "anomaly_score \u003e threshold predicts anomaly",
+                       "thursday_recall":  0.051,
+                       "thursday_precision":  0.0128,
+                       "thursday_f1":  0.0204,
+                       "thursday_fpr":  0.02,
+                       "grouped_cv_average_precision":  0.703145
+                   }
+               ],
+    "limitations":  [
+                        "Thursday threshold performance is calibration-set performance.",
+                        "Friday performance and false-positive rate are not yet known.",
+                        "One-Class SVM is retained as a separate anomaly branch.",
+                        "No ensemble performance is claimed."
+                    ]
+}

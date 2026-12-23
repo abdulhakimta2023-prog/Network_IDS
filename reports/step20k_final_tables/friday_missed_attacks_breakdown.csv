@@ -1,0 +1,10 @@
+model,display_name,attack_family,attack_rows,detected_attacks,missed_attacks,attack_recall,share_of_total_missed_pct
+primary_linear_kernel_svc,Linear-kernel SVC (Primary),PortScan,158930,3177,155753,0.0199899326747624,88.24582575538672
+primary_linear_kernel_svc,Linear-kernel SVC (Primary),DDoS,128027,109247,18780,0.8533121919595086,10.640286913806877
+primary_linear_kernel_svc,Linear-kernel SVC (Primary),Bot,1966,0,1966,0.0,1.1138873308064068
+secondary_linear_svm,LinearSVC (Secondary),PortScan,158930,2987,155943,0.0187944378028062,86.51916045738761
+secondary_linear_svm,LinearSVC (Secondary),DDoS,128027,105695,22332,0.825568044240668,12.390077729262487
+secondary_linear_svm,LinearSVC (Secondary),Bot,1966,0,1966,0.0,1.0907618133499037
+independent_one_class_svm,One-Class SVM (Anomaly),PortScan,158930,379,158551,0.0023846976656389,87.31166571214591
+independent_one_class_svm,One-Class SVM (Anomaly),DDoS,128027,106909,21118,0.8350504190522312,11.629366932463984
+independent_one_class_svm,One-Class SVM (Anomaly),Bot,1966,43,1923,0.0218718209562563,1.0589673553901053

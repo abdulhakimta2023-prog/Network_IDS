@@ -1,0 +1,88 @@
+{
+  "experiment": "step_20k_leakage_free_grouped_supervised_svm",
+  "seed": 20261222,
+  "cv_method": "StratifiedGroupKFold",
+  "folds": 3,
+  "scoring": "average_precision",
+  "sample_rows": 14300,
+  "sample_features": 69,
+  "sample_groups": 13829,
+  "class_counts": {
+    "benign": 12000,
+    "attack": 2300
+  },
+  "class_prevalence": 0.16083916083916083,
+  "preprocessing": [
+    "SimpleImputer(strategy=median)",
+    "signed_log1p",
+    "RobustScaler",
+    "VarianceThreshold",
+    "SelectKBest(f_classif)"
+  ],
+  "folds_detail": [
+    {
+      "fold": 1,
+      "train_rows": 9553,
+      "validation_rows": 4747,
+      "train_attack_count": 1576,
+      "validation_attack_count": 724,
+      "train_groups": 9220,
+      "validation_groups": 4609,
+      "group_overlap": 0
+    },
+    {
+      "fold": 2,
+      "train_rows": 9513,
+      "validation_rows": 4787,
+      "train_attack_count": 1500,
+      "validation_attack_count": 800,
+      "train_groups": 9219,
+      "validation_groups": 4610,
+      "group_overlap": 0
+    },
+    {
+      "fold": 3,
+      "train_rows": 9534,
+      "validation_rows": 4766,
+      "train_attack_count": 1524,
+      "validation_attack_count": 776,
+      "train_groups": 9219,
+      "validation_groups": 4610,
+      "group_overlap": 0
+    }
+  ],
+  "models": {
+    "linear_svm": {
+      "best_average_precision": 0.9966019527779227,
+      "best_parameters": {
+        "classifier__C": 5.0,
+        "feature_selection__k": "all"
+      },
+      "model_path": "artifacts\\models\\step20k_grouped_cv\\linear_svm_cv_candidate.joblib"
+    },
+    "polynomial_svm": {
+      "best_average_precision": 0.9313132941252015,
+      "best_parameters": {
+        "classifier__C": 5.0,
+        "classifier__coef0": 1.0,
+        "classifier__degree": 3,
+        "classifier__gamma": "scale",
+        "feature_selection__k": 30
+      },
+      "model_path": "artifacts\\models\\step20k_grouped_cv\\polynomial_svm_cv_candidate.joblib"
+    },
+    "rbf_svm": {
+      "best_average_precision": 0.9174865324510755,
+      "best_parameters": {
+        "classifier__C": 5.0,
+        "classifier__gamma": 0.01,
+        "feature_selection__k": 30
+      },
+      "model_path": "artifacts\\models\\step20k_grouped_cv\\rbf_svm_cv_candidate.joblib"
+    }
+  },
+  "external_validation_used": false,
+  "friday_test_used": false,
+  "model_selection_data": "internal_train group-aware sample only",
+  "note": "Saved models are CV candidate models fitted on the complete 14,300-row sample after hyperparameter selection. They are not final production models."
+}

@@ -1,0 +1,81 @@
+model,policy,threshold,label,attack_rows,detected,missed,recall
+linear_svm,default_zero,0.0,Infiltration,36,0,36,0.0
+linear_svm,default_zero,0.0,Web Attack � Brute Force,1507,0,1507,0.0
+linear_svm,default_zero,0.0,Web Attack � Sql Injection,21,7,14,0.3333333333333333
+linear_svm,default_zero,0.0,Web Attack � XSS,652,22,630,0.03374233128834356
+linear_svm,strict_fpr_0.5pct,0.7669451420537039,Infiltration,36,0,36,0.0
+linear_svm,strict_fpr_0.5pct,0.7669451420537039,Web Attack � Brute Force,1507,0,1507,0.0
+linear_svm,strict_fpr_0.5pct,0.7669451420537039,Web Attack � Sql Injection,21,0,21,0.0
+linear_svm,strict_fpr_0.5pct,0.7669451420537039,Web Attack � XSS,652,2,650,0.003067484662576687
+linear_svm,primary_fpr_1.0pct,-0.10954447239358545,Infiltration,36,0,36,0.0
+linear_svm,primary_fpr_1.0pct,-0.10954447239358545,Web Attack � Brute Force,1507,1,1506,0.0006635700066357001
+linear_svm,primary_fpr_1.0pct,-0.10954447239358545,Web Attack � Sql Injection,21,7,14,0.3333333333333333
+linear_svm,primary_fpr_1.0pct,-0.10954447239358545,Web Attack � XSS,652,22,630,0.03374233128834356
+linear_svm,relaxed_fpr_2.0pct,-0.7234323098512272,Infiltration,36,0,36,0.0
+linear_svm,relaxed_fpr_2.0pct,-0.7234323098512272,Web Attack � Brute Force,1507,1219,288,0.8088918380889184
+linear_svm,relaxed_fpr_2.0pct,-0.7234323098512272,Web Attack � Sql Injection,21,13,8,0.6190476190476191
+linear_svm,relaxed_fpr_2.0pct,-0.7234323098512272,Web Attack � XSS,652,630,22,0.9662576687116564
+linear_kernel_svc,default_zero,0.0,Infiltration,36,0,36,0.0
+linear_kernel_svc,default_zero,0.0,Web Attack � Brute Force,1507,1,1506,0.0006635700066357001
+linear_kernel_svc,default_zero,0.0,Web Attack � Sql Injection,21,8,13,0.38095238095238093
+linear_kernel_svc,default_zero,0.0,Web Attack � XSS,652,22,630,0.03374233128834356
+linear_kernel_svc,strict_fpr_0.5pct,0.995314442651249,Infiltration,36,0,36,0.0
+linear_kernel_svc,strict_fpr_0.5pct,0.995314442651249,Web Attack � Brute Force,1507,0,1507,0.0
+linear_kernel_svc,strict_fpr_0.5pct,0.995314442651249,Web Attack � Sql Injection,21,1,20,0.047619047619047616
+linear_kernel_svc,strict_fpr_0.5pct,0.995314442651249,Web Attack � XSS,652,3,649,0.004601226993865031
+linear_kernel_svc,primary_fpr_1.0pct,0.11113346626558451,Infiltration,36,0,36,0.0
+linear_kernel_svc,primary_fpr_1.0pct,0.11113346626558451,Web Attack � Brute Force,1507,1,1506,0.0006635700066357001
+linear_kernel_svc,primary_fpr_1.0pct,0.11113346626558451,Web Attack � Sql Injection,21,8,13,0.38095238095238093
+linear_kernel_svc,primary_fpr_1.0pct,0.11113346626558451,Web Attack � XSS,652,22,630,0.03374233128834356
+linear_kernel_svc,relaxed_fpr_2.0pct,-1.0183340074776415,Infiltration,36,0,36,0.0
+linear_kernel_svc,relaxed_fpr_2.0pct,-1.0183340074776415,Web Attack � Brute Force,1507,1377,130,0.913735899137359
+linear_kernel_svc,relaxed_fpr_2.0pct,-1.0183340074776415,Web Attack � Sql Injection,21,21,0,1.0
+linear_kernel_svc,relaxed_fpr_2.0pct,-1.0183340074776415,Web Attack � XSS,652,636,16,0.9754601226993865
+polynomial_kernel_svc,default_zero,0.0,Infiltration,36,0,36,0.0
+polynomial_kernel_svc,default_zero,0.0,Web Attack � Brute Force,1507,39,1468,0.025879230258792303
+polynomial_kernel_svc,default_zero,0.0,Web Attack � Sql Injection,21,15,6,0.7142857142857143
+polynomial_kernel_svc,default_zero,0.0,Web Attack � XSS,652,28,624,0.04294478527607362
+polynomial_kernel_svc,strict_fpr_0.5pct,0.9213761490216756,Infiltration,36,0,36,0.0
+polynomial_kernel_svc,strict_fpr_0.5pct,0.9213761490216756,Web Attack � Brute Force,1507,0,1507,0.0
+polynomial_kernel_svc,strict_fpr_0.5pct,0.9213761490216756,Web Attack � Sql Injection,21,0,21,0.0
+polynomial_kernel_svc,strict_fpr_0.5pct,0.9213761490216756,Web Attack � XSS,652,1,651,0.0015337423312883436
+polynomial_kernel_svc,primary_fpr_1.0pct,0.11881683382881131,Infiltration,36,0,36,0.0
+polynomial_kernel_svc,primary_fpr_1.0pct,0.11881683382881131,Web Attack � Brute Force,1507,8,1499,0.0053085600530856005
+polynomial_kernel_svc,primary_fpr_1.0pct,0.11881683382881131,Web Attack � Sql Injection,21,11,10,0.5238095238095238
+polynomial_kernel_svc,primary_fpr_1.0pct,0.11881683382881131,Web Attack � XSS,652,26,626,0.03987730061349693
+polynomial_kernel_svc,relaxed_fpr_2.0pct,-0.5823211579061025,Infiltration,36,0,36,0.0
+polynomial_kernel_svc,relaxed_fpr_2.0pct,-0.5823211579061025,Web Attack � Brute Force,1507,222,1285,0.14731254147312542
+polynomial_kernel_svc,relaxed_fpr_2.0pct,-0.5823211579061025,Web Attack � Sql Injection,21,21,0,1.0
+polynomial_kernel_svc,relaxed_fpr_2.0pct,-0.5823211579061025,Web Attack � XSS,652,31,621,0.04754601226993865
+rbf_kernel_svc,default_zero,0.0,Infiltration,36,1,35,0.027777777777777776
+rbf_kernel_svc,default_zero,0.0,Web Attack � Brute Force,1507,7,1500,0.0046449900464499
+rbf_kernel_svc,default_zero,0.0,Web Attack � Sql Injection,21,11,10,0.5238095238095238
+rbf_kernel_svc,default_zero,0.0,Web Attack � XSS,652,24,628,0.03680981595092025
+rbf_kernel_svc,strict_fpr_0.5pct,0.8789706798334254,Infiltration,36,0,36,0.0
+rbf_kernel_svc,strict_fpr_0.5pct,0.8789706798334254,Web Attack � Brute Force,1507,0,1507,0.0
+rbf_kernel_svc,strict_fpr_0.5pct,0.8789706798334254,Web Attack � Sql Injection,21,0,21,0.0
+rbf_kernel_svc,strict_fpr_0.5pct,0.8789706798334254,Web Attack � XSS,652,0,652,0.0
+rbf_kernel_svc,primary_fpr_1.0pct,-0.030071428605773096,Infiltration,36,2,34,0.05555555555555555
+rbf_kernel_svc,primary_fpr_1.0pct,-0.030071428605773096,Web Attack � Brute Force,1507,7,1500,0.0046449900464499
+rbf_kernel_svc,primary_fpr_1.0pct,-0.030071428605773096,Web Attack � Sql Injection,21,11,10,0.5238095238095238
+rbf_kernel_svc,primary_fpr_1.0pct,-0.030071428605773096,Web Attack � XSS,652,24,628,0.03680981595092025
+rbf_kernel_svc,relaxed_fpr_2.0pct,-0.7315854149337224,Infiltration,36,6,30,0.16666666666666666
+rbf_kernel_svc,relaxed_fpr_2.0pct,-0.7315854149337224,Web Attack � Brute Force,1507,223,1284,0.1479761114797611
+rbf_kernel_svc,relaxed_fpr_2.0pct,-0.7315854149337224,Web Attack � Sql Injection,21,21,0,1.0
+rbf_kernel_svc,relaxed_fpr_2.0pct,-0.7315854149337224,Web Attack � XSS,652,32,620,0.049079754601226995
+one_class_svm,default_zero,0.0,Infiltration,36,20,16,0.5555555555555556
+one_class_svm,default_zero,0.0,Web Attack � Brute Force,1507,72,1435,0.047777040477770406
+one_class_svm,default_zero,0.0,Web Attack � Sql Injection,21,0,21,0.0
+one_class_svm,default_zero,0.0,Web Attack � XSS,652,17,635,0.02607361963190184
+one_class_svm,strict_fpr_0.5pct,0.5508031235096542,Infiltration,36,16,20,0.4444444444444444
+one_class_svm,strict_fpr_0.5pct,0.5508031235096542,Web Attack � Brute Force,1507,71,1436,0.047113470471134705
+one_class_svm,strict_fpr_0.5pct,0.5508031235096542,Web Attack � Sql Injection,21,0,21,0.0
+one_class_svm,strict_fpr_0.5pct,0.5508031235096542,Web Attack � XSS,652,16,636,0.024539877300613498
+one_class_svm,primary_fpr_1.0pct,0.07990124388760211,Infiltration,36,19,17,0.5277777777777778
+one_class_svm,primary_fpr_1.0pct,0.07990124388760211,Web Attack � Brute Force,1507,72,1435,0.047777040477770406
+one_class_svm,primary_fpr_1.0pct,0.07990124388760211,Web Attack � Sql Injection,21,0,21,0.0
+one_class_svm,primary_fpr_1.0pct,0.07990124388760211,Web Attack � XSS,652,16,636,0.024539877300613498
+one_class_svm,relaxed_fpr_2.0pct,-0.17796164135934323,Infiltration,36,24,12,0.6666666666666666
+one_class_svm,relaxed_fpr_2.0pct,-0.17796164135934323,Web Attack � Brute Force,1507,72,1435,0.047777040477770406
+one_class_svm,relaxed_fpr_2.0pct,-0.17796164135934323,Web Attack � Sql Injection,21,0,21,0.0
+one_class_svm,relaxed_fpr_2.0pct,-0.17796164135934323,Web Attack � XSS,652,17,635,0.02607361963190184

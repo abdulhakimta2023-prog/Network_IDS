@@ -1,0 +1,404 @@
+[
+  {
+    "name": "Packet Length Variance",
+    "index": 39,
+    "f_score": 9051.76,
+    "selected": true
+  },
+  {
+    "name": "Bwd Packet Length Std",
+    "index": 13,
+    "f_score": 8318.69,
+    "selected": true
+  },
+  {
+    "name": "Min Packet Length",
+    "index": 35,
+    "f_score": 7961.02,
+    "selected": true
+  },
+  {
+    "name": "Fwd IAT Max",
+    "index": 23,
+    "f_score": 7805.99,
+    "selected": true
+  },
+  {
+    "name": "Flow IAT Max",
+    "index": 18,
+    "f_score": 7760.14,
+    "selected": true
+  },
+  {
+    "name": "Bwd Packet Length Max",
+    "index": 10,
+    "f_score": 7574.02,
+    "selected": true
+  },
+  {
+    "name": "Packet Length Std",
+    "index": 38,
+    "f_score": 7513.98,
+    "selected": true
+  },
+  {
+    "name": "Max Packet Length",
+    "index": 36,
+    "f_score": 7466.04,
+    "selected": true
+  },
+  {
+    "name": "Fwd Packet Length Min",
+    "index": 7,
+    "f_score": 7323.24,
+    "selected": true
+  },
+  {
+    "name": "Fwd IAT Std",
+    "index": 22,
+    "f_score": 7179.28,
+    "selected": true
+  },
+  {
+    "name": "Flow IAT Std",
+    "index": 17,
+    "f_score": 7127.07,
+    "selected": true
+  },
+  {
+    "name": "Bwd Packet Length Min",
+    "index": 11,
+    "f_score": 7031.25,
+    "selected": true
+  },
+  {
+    "name": "Bwd Packet Length Mean",
+    "index": 12,
+    "f_score": 6328.74,
+    "selected": true
+  },
+  {
+    "name": "Avg Bwd Segment Size",
+    "index": 50,
+    "f_score": 6328.74,
+    "selected": true
+  },
+  {
+    "name": "Fwd IAT Mean",
+    "index": 21,
+    "f_score": 6241.65,
+    "selected": true
+  },
+  {
+    "name": "Flow IAT Mean",
+    "index": 16,
+    "f_score": 6079.63,
+    "selected": true
+  },
+  {
+    "name": "Flow Duration",
+    "index": 1,
+    "f_score": 5714.55,
+    "selected": true
+  },
+  {
+    "name": "Fwd IAT Total",
+    "index": 20,
+    "f_score": 5704.35,
+    "selected": true
+  },
+  {
+    "name": "Packet Length Mean",
+    "index": 37,
+    "f_score": 5624.71,
+    "selected": true
+  },
+  {
+    "name": "Idle Min",
+    "index": 66,
+    "f_score": 5486.12,
+    "selected": true
+  },
+  {
+    "name": "Idle Max",
+    "index": 65,
+    "f_score": 5474.1,
+    "selected": true
+  },
+  {
+    "name": "Idle Mean",
+    "index": 63,
+    "f_score": 5472.94,
+    "selected": true
+  },
+  {
+    "name": "Average Packet Size",
+    "index": 48,
+    "f_score": 5456.67,
+    "selected": true
+  },
+  {
+    "name": "Total Length of Bwd Packets",
+    "index": 5,
+    "f_score": 5043.97,
+    "selected": true
+  },
+  {
+    "name": "Subflow Bwd Bytes",
+    "index": 54,
+    "f_score": 5043.97,
+    "selected": true
+  },
+  {
+    "name": "Destination Port",
+    "index": 0,
+    "f_score": 3455.42,
+    "selected": true
+  },
+  {
+    "name": "Bwd Packets/s",
+    "index": 34,
+    "f_score": 3029.77,
+    "selected": true
+  },
+  {
+    "name": "ACK Flag Count",
+    "index": 44,
+    "f_score": 2991.11,
+    "selected": true
+  },
+  {
+    "name": "Flow Bytes/s",
+    "index": 14,
+    "f_score": 2617.54,
+    "selected": true
+  },
+  {
+    "name": "FIN Flag Count",
+    "index": 40,
+    "f_score": 2085.77,
+    "selected": true
+  },
+  {
+    "name": "Fwd Packet Length Std",
+    "index": 9,
+    "f_score": 1847.72,
+    "selected": false
+  },
+  {
+    "name": "Active Min",
+    "index": 62,
+    "f_score": 1676.2,
+    "selected": false
+  },
+  {
+    "name": "Fwd Header Length",
+    "index": 31,
+    "f_score": 1633.04,
+    "selected": false
+  },
+  {
+    "name": "Active Mean",
+    "index": 59,
+    "f_score": 1495.06,
+    "selected": false
+  },
+  {
+    "name": "Down/Up Ratio",
+    "index": 47,
+    "f_score": 1427.81,
+    "selected": false
+  },
+  {
+    "name": "Bwd IAT Std",
+    "index": 27,
+    "f_score": 1344.74,
+    "selected": false
+  },
+  {
+    "name": "Active Max",
+    "index": 61,
+    "f_score": 1298.95,
+    "selected": false
+  },
+  {
+    "name": "Flow IAT Min",
+    "index": 19,
+    "f_score": 983.35,
+    "selected": false
+  },
+  {
+    "name": "URG Flag Count",
+    "index": 45,
+    "f_score": 850.81,
+    "selected": false
+  },
+  {
+    "name": "Bwd IAT Max",
+    "index": 28,
+    "f_score": 839.25,
+    "selected": false
+  },
+  {
+    "name": "Total Fwd Packets",
+    "index": 2,
+    "f_score": 812.01,
+    "selected": false
+  },
+  {
+    "name": "Subflow Fwd Packets",
+    "index": 51,
+    "f_score": 812.01,
+    "selected": false
+  },
+  {
+    "name": "Fwd Packet Length Max",
+    "index": 6,
+    "f_score": 794.12,
+    "selected": false
+  },
+  {
+    "name": "Bwd Header Length",
+    "index": 32,
+    "f_score": 766.91,
+    "selected": false
+  },
+  {
+    "name": "Bwd IAT Mean",
+    "index": 26,
+    "f_score": 655.96,
+    "selected": false
+  },
+  {
+    "name": "Active Std",
+    "index": 60,
+    "f_score": 642.88,
+    "selected": false
+  },
+  {
+    "name": "min_seg_size_forward",
+    "index": 58,
+    "f_score": 640.43,
+    "selected": false
+  },
+  {
+    "name": "Bwd IAT Total",
+    "index": 25,
+    "f_score": 489.17,
+    "selected": false
+  },
+  {
+    "name": "PSH Flag Count",
+    "index": 43,
+    "f_score": 412.32,
+    "selected": false
+  },
+  {
+    "name": "Init_Win_bytes_forward",
+    "index": 55,
+    "f_score": 365.19,
+    "selected": false
+  },
+  {
+    "name": "Total Backward Packets",
+    "index": 3,
+    "f_score": 323.75,
+    "selected": false
+  },
+  {
+    "name": "Subflow Bwd Packets",
+    "index": 53,
+    "f_score": 323.75,
+    "selected": false
+  },
+  {
+    "name": "Fwd Packets/s",
+    "index": 33,
+    "f_score": 279.12,
+    "selected": false
+  },
+  {
+    "name": "Flow Packets/s",
+    "index": 15,
+    "f_score": 210.65,
+    "selected": false
+  },
+  {
+    "name": "Idle Std",
+    "index": 64,
+    "f_score": 159.24,
+    "selected": false
+  },
+  {
+    "name": "Fwd PSH Flags",
+    "index": 30,
+    "f_score": 151.29,
+    "selected": false
+  },
+  {
+    "name": "SYN Flag Count",
+    "index": 41,
+    "f_score": 151.29,
+    "selected": false
+  },
+  {
+    "name": "act_data_pkt_fwd",
+    "index": 57,
+    "f_score": 135.04,
+    "selected": false
+  },
+  {
+    "name": "Init_Win_bytes_backward",
+    "index": 56,
+    "f_score": 93.94,
+    "selected": false
+  },
+  {
+    "name": "Total Length of Fwd Packets",
+    "index": 4,
+    "f_score": 84.27,
+    "selected": false
+  },
+  {
+    "name": "Subflow Fwd Bytes",
+    "index": 52,
+    "f_score": 84.27,
+    "selected": false
+  },
+  {
+    "name": "Fwd IAT Min",
+    "index": 24,
+    "f_score": 30.93,
+    "selected": false
+  },
+  {
+    "name": "RST Flag Count",
+    "index": 42,
+    "f_score": 3.0,
+    "selected": false
+  },
+  {
+    "name": "ECE Flag Count",
+    "index": 46,
+    "f_score": 3.0,
+    "selected": false
+  },
+  {
+    "name": "Fwd Packet Length Mean",
+    "index": 8,
+    "f_score": 1.02,
+    "selected": false
+  },
+  {
+    "name": "Avg Fwd Segment Size",
+    "index": 49,
+    "f_score": 1.02,
+    "selected": false
+  },
+  {
+    "name": "Bwd IAT Min",
+    "index": 29,
+    "f_score": 0.21,
+    "selected": false
+  }
+]

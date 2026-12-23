@@ -1,0 +1,6 @@
+label,rows,attack_rows,detected_attacks,attack_recall
+Web Attack � Brute Force,1507,1507,72,0.047777040477770406
+Web Attack � XSS,652,652,17,0.02607361963190184
+Infiltration,36,36,20,0.5555555555555556
+Web Attack � Sql Injection,21,21,0,0.0
+BENIGN,436586,0,0,

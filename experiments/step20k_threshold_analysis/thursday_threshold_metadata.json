@@ -1,0 +1,18 @@
+{
+  "experiment": "step20k_g_thursday_fpr_threshold_analysis",
+  "source": "D:\\Network_IDS\\data\\processed\\cicids2017\\splits\\validation.csv",
+  "rows_evaluated": 438802,
+  "benign_rows": 436586,
+  "attack_rows": 2216,
+  "primary_policy": "primary_fpr_1.0pct",
+  "fpr_targets": [
+    0.005,
+    0.01,
+    0.02
+  ],
+  "threshold_origin": "validation_derived_from_thursday_benign_only",
+  "model_refit_on_thursday": false,
+  "friday_test_used": false,
+  "metrics_path": "D:\\Network_IDS\\experiments\\step20k_threshold_analysis\\thursday_threshold_metrics.csv",
+  "per_family_path": "D:\\Network_IDS\\experiments\\step20k_threshold_analysis\\thursday_threshold_per_family.csv"
+}

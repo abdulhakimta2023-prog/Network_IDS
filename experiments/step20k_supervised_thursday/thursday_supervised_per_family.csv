@@ -1,0 +1,17 @@
+model,label,attack_rows,detected_attacks,missed_attacks,attack_recall
+linear_kernel_svc,Web Attack � Brute Force,1507,1,1506,0.0006635700066357001
+linear_kernel_svc,Web Attack � XSS,652,22,630,0.03374233128834356
+linear_kernel_svc,Infiltration,36,0,36,0.0
+linear_kernel_svc,Web Attack � Sql Injection,21,8,13,0.38095238095238093
+linear_svm,Web Attack � Brute Force,1507,0,1507,0.0
+linear_svm,Web Attack � XSS,652,22,630,0.03374233128834356
+linear_svm,Infiltration,36,0,36,0.0
+linear_svm,Web Attack � Sql Injection,21,7,14,0.3333333333333333
+polynomial_kernel_svc,Web Attack � Brute Force,1507,39,1468,0.025879230258792303
+polynomial_kernel_svc,Web Attack � XSS,652,28,624,0.04294478527607362
+polynomial_kernel_svc,Infiltration,36,0,36,0.0
+polynomial_kernel_svc,Web Attack � Sql Injection,21,15,6,0.7142857142857143
+rbf_kernel_svc,Web Attack � Brute Force,1507,7,1500,0.0046449900464499
+rbf_kernel_svc,Web Attack � XSS,652,24,628,0.03680981595092025
+rbf_kernel_svc,Infiltration,36,1,35,0.027777777777777776
+rbf_kernel_svc,Web Attack � Sql Injection,21,11,10,0.5238095238095238

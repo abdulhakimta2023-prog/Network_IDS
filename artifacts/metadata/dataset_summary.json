@@ -1,0 +1,106 @@
+{
+  "dataset": "CIC-IDS2017",
+  "source": "Canadian Institute for Cybersecurity",
+  "total_records": 2830743,
+  "benign_records": 2273097,
+  "attack_records": 557646,
+  "attack_ratio": 0.197,
+  "raw_features": 78,
+  "model_features": 67,
+  "selected_features": 30,
+  "removed_constant_features": [
+    "CWE Flag Count",
+    "Fwd URG Flags"
+  ],
+  "label_distribution": {
+    "BENIGN": 2273097,
+    "DoS Hulk": 231073,
+    "PortScan": 158930,
+    "DDoS": 128027,
+    "DoS GoldenEye": 10293,
+    "FTP-Patator": 7938,
+    "SSH-Patator": 5897,
+    "DoS slowloris": 5796,
+    "DoS Slowhttptest": 5499,
+    "Bot": 1966,
+    "Web Attack - Brute Force": 1507,
+    "Web Attack - XSS": 652,
+    "Infiltration": 36,
+    "Web Attack - Sql Injection": 21,
+    "Heartbleed": 11
+  },
+  "collection_days": {
+    "Friday": {
+      "benign": 414322,
+      "attack": 288923,
+      "total": 703245
+    },
+    "Monday": {
+      "benign": 529918,
+      "attack": 0,
+      "total": 529918
+    },
+    "Thursday": {
+      "benign": 456752,
+      "attack": 2216,
+      "total": 458968
+    },
+    "Tuesday": {
+      "benign": 432074,
+      "attack": 13835,
+      "total": 445909
+    },
+    "Wednesday": {
+      "benign": 440031,
+      "attack": 252672,
+      "total": 692703
+    }
+  },
+  "splits": {
+    "internal_train": {
+      "rows": 1403902,
+      "attack_types": [
+        "BENIGN",
+        "FTP-Patator",
+        "SSH-Patator",
+        "DoS slowloris",
+        "DoS Slowhttptest",
+        "DoS Hulk",
+        "DoS GoldenEye",
+        "Heartbleed"
+      ]
+    },
+    "internal_validation": {
+      "rows": 247747,
+      "attack_types": [
+        "BENIGN",
+        "FTP-Patator",
+        "SSH-Patator",
+        "DoS slowloris",
+        "DoS Slowhttptest",
+        "DoS Hulk",
+        "DoS GoldenEye",
+        "Heartbleed"
+      ]
+    },
+    "external_validation": {
+      "rows": 438802,
+      "attack_types": [
+        "BENIGN",
+        "Infiltration",
+        "Web Attack \ufffd Brute Force",
+        "Web Attack \ufffd XSS",
+        "Web Attack \ufffd Sql Injection"
+      ]
+    },
+    "test": {
+      "rows": 703245,
+      "attack_types": [
+        "BENIGN",
+        "DDoS",
+        "PortScan",
+        "Bot"
+      ]
+    }
+  }
+}

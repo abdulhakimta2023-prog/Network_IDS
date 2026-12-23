@@ -1,0 +1,53 @@
+{
+  "experiment": "step20k_d2_fair_svc_kernel_comparison",
+  "seed": 20261222,
+  "cv": "StratifiedGroupKFold",
+  "folds": 3,
+  "scoring": "average_precision",
+  "rows": 14300,
+  "features": 69,
+  "groups": 13829,
+  "class_counts": {
+    "benign": 12000,
+    "attack": 2300
+  },
+  "preprocessing": [
+    "SimpleImputer",
+    "signed_log1p",
+    "RobustScaler",
+    "VarianceThreshold",
+    "SelectKBest"
+  ],
+  "models": {
+    "linear_kernel_svc": {
+      "best_average_precision": 0.9954966123247179,
+      "best_parameters": {
+        "classifier__C": 5.0,
+        "feature_selection__k": "all"
+      },
+      "model_path": "artifacts\\models\\step20k_kernel_fair\\linear_kernel_svc_candidate.joblib"
+    },
+    "polynomial_kernel_svc": {
+      "best_average_precision": 0.9955068481250837,
+      "best_parameters": {
+        "classifier__C": 5.0,
+        "classifier__coef0": 1.0,
+        "classifier__degree": 3,
+        "classifier__gamma": "scale",
+        "feature_selection__k": "all"
+      },
+      "model_path": "artifacts\\models\\step20k_kernel_fair\\polynomial_kernel_svc_candidate.joblib"
+    },
+    "rbf_kernel_svc": {
+      "best_average_precision": 0.9946668013997231,
+      "best_parameters": {
+        "classifier__C": 5.0,
+        "classifier__gamma": 0.01,
+        "feature_selection__k": "all"
+      },
+      "model_path": "artifacts\\models\\step20k_kernel_fair\\rbf_kernel_svc_candidate.joblib"
+    }
+  },
+  "external_validation_used": false,
+  "friday_test_used": false
+}

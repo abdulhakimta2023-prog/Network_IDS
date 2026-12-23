@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intelligent Network IDS — SVM Security Monitoring Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">ID</div>
+      <div>
+        <h1>Intelligent Network Intrusion Detection System</h1>
+        <p>Support Vector Machine (Linear · Poly · RBF) &amp; One-Class SVM Anomaly Monitor · CIC-IDS2017</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="status-pill" id="healthBadge"><span class="status-dot"></span>Connecting...</span>
+      <button class="btn btn-primary" id="btnSimulateTop">Simulate Traffic Burst</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabBar">
+    <button class="tab-btn active" data-tab="overview">Security Overview</button>
+    <button class="tab-btn" data-tab="kernels">SVM Kernel Comparison</button>
+    <button class="tab-btn" data-tab="anomaly">One-Class Anomaly</button>
+    <button class="tab-btn" data-tab="inspector">Live Traffic Inspector</button>
+    <button class="tab-btn" data-tab="alerts">Alerts &amp; Threat Log</button>
+    <button class="tab-btn" data-tab="live">Live Monitor</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="grid-4" id="kpiCards"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">CIC-IDS2017 Attack Distribution</div>
+              <div class="card-sub">Log-scaled record count across malicious traffic classes</div>
+            </div>
+          </div>
+          <div id="attackDistChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Best SVM Confusion Matrix</div>
+              <div class="card-sub" id="overviewCmSub">Internal validation split</div>
+            </div>
+            <select id="overviewCmSplit">
+              <option value="internal_validation">Internal Validation</option>
+              <option value="external_validation">External Validation (Unseen Web/Infil)</option>
+              <option value="test">Test (Unseen DDoS/PortScan/Bot)</option>
+            </select>
+          </div>
+          <div id="overviewCm"></div>
+          <div id="overviewMetricsRow" class="grid-4" style="margin-top:16px; margin-bottom:0;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Top Selected Network Features (ANOVA F-Score)</div>
+              <div class="card-sub">SelectKBest feature selection fit strictly on internal_train</div>
+            </div>
+          </div>
+          <div id="featureChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Suspicious Activity Alerts</div>
+              <div class="card-sub">Live detections logged from Inspector, CSV Scan, and Simulator</div>
+            </div>
+            <button class="btn" onclick="switchTab('alerts')">View All</button>
+          </div>
+          <div id="overviewRecentAlerts"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: KERNEL COMPARISON -->
+    <section class="tab-panel" id="tab-kernels">
+      <div class="card mb-18">
+        <div class="card-header">
+          <div>
+            <div class="card-title">SVM Kernel Comparison Matrix</div>
+            <div class="card-sub">Raw baseline vs. Stabilized Linear, Polynomial, RBF SVC, and One-Class SVM</div>
+          </div>
+          <select id="kernelSplitSelect">
+            <option value="internal_validation">Internal Validation (Brute Force, DoS, Heartbleed)</option>
+            <option value="external_validation">External Validation (Unseen Web Attacks &amp; Infiltration)</option>
+            <option value="test">Test Split (Unseen DDoS, PortScan, Bot)</option>
+          </select>
+        </div>
+        <div id="kernelBarChart" style="margin-bottom:20px;"></div>
+        <div class="table-wrap">
+          <table id="kernelTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Kernel</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>Accuracy</th>
+                <th>ROC-AUC</th>
+                <th>PR-AUC</th>
+                <th>FPR</th>
+                <th>Best Params</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-3" id="gridSearchCards"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Generated Evaluation Figures</div>
+          <div class="card-sub">Static Matplotlib/Seaborn plots saved to reports/figures/</div>
+        </div>
+        <div class="grid-2">
+          <img class="fig-img" src="/figures/svm_kernel_comparison.png" alt="SVM Kernel Comparison" />
+          <img class="fig-img" src="/figures/best_svm_confusion_matrices.png" alt="Confusion Matrices" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ONE-CLASS ANOMALY -->
+    <section class="tab-panel" id="tab-anomaly">
+      <div class="grid-3" id="ocsvmSplitCards"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">One-Class SVM Confusion Matrix</div>
+              <div class="card-sub">Trained exclusively on BENIGN flows (nu=0.05, kernel=rbf)</div>
+            </div>
+            <select id="ocSplitSelect">
+              <option value="internal_validation">Internal Validation</option>
+              <option value="external_validation">External Validation (Zero-Day Web/Infil)</option>
+              <option value="test" selected>Test (Zero-Day DDoS/PortScan/Bot)</option>
+            </select>
+          </div>
+          <div id="ocCm"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Why One-Class SVM Matters</div>
+            <div class="card-sub">Complementing supervised kernels against zero-day attacks</div>
+          </div>
+          <p class="muted" style="font-size:13.5px; margin-bottom:12px;">
+            Supervised SVM classifiers excel at recognizing attack patterns similar to their training distribution
+            (e.g., DoS Hulk, DoS GoldenEye, FTP/SSH-Patator). However, enterprise networks regularly face
+            <strong style="color:var(--text);">previously unseen attack families</strong>.
+          </p>
+          <p class="muted" style="font-size:13.5px; margin-bottom:12px;">
+            Our <strong style="color:var(--purple);">One-Class SVM</strong> learns a tight RBF boundary strictly around
+            <strong style="color:var(--green);">15,000 BENIGN network flows</strong> without seeing a single attack label.
+            Any connection falling outside this normal envelope is flagged as an anomaly and combined with the supervised
+            verdict to compute risk severity (<span class="badge badge-critical">CRITICAL</span>,
+            <span class="badge badge-high">HIGH</span>, <span class="badge badge-medium">MEDIUM</span>).
+          </p>
+          <div class="card-sub" style="margin-top:14px;">Top Selected Features Plot</div>
+          <img class="fig-img" src="/figures/top_selected_features.png" alt="Top Selected Features" style="margin-top:8px;" />
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE TRAFFIC INSPECTOR -->
+    <section class="tab-panel" id="tab-inspector">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Single Flow Classifier</div>
+              <div class="card-sub">Load a real CIC-IDS2017 flow or edit parameters manually</div>
+            </div>
+          </div>
+
+          <div class="mb-12" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="sampleSelect" style="flex:1; min-width:200px;"></select>
+            <select id="inspectModelSelect">
+              <option value="frozen:primary_linear_kernel_svc" selected>Step 20K Frozen Primary (Linear-kernel SVC)</option>
+              <option value="frozen:secondary_linear_svm">Step 20K Frozen Secondary (LinearSVC)</option>
+              <option value="">Historical Best (RBF SVC, 67 feats)</option>
+              <option value="rbf_svc">Historical RBF SVM (SVC)</option>
+              <option value="poly_svc">Historical Polynomial SVM (SVC)</option>
+              <option value="linear_svc">Historical Linear SVM (SVC)</option>
+              <option value="linear_svm_stabilized">Historical Stabilized Linear (SGD)</option>
+            </select>
+          </div>
+
+          <div class="form-grid mb-12" id="inspectorForm"></div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnClassify">Classify Connection</button>
+            <button class="btn" id="btnRandomSample">Load Random Flow</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Classification Verdict &amp; Kernel Consensus</div>
+              <div class="card-sub">Real-time output across all supervised SVMs + One-Class anomaly check</div>
+            </div>
+          </div>
+          <div id="verdictArea">
+            <div class="empty-state">Select a network flow and click <strong>Classify Connection</strong> to inspect predictions.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-18" id="aiAnalystCard">
+        <div class="card-header">
+          <div>
+            <div class="card-title">AI Security Analyst (Local Ollama · Qwen3:8B)</div>
+            <div class="card-sub">Optional advisory explanation of the latest SVM prediction — never modifies predictions or thresholds</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <span class="status-pill ai-status-off" id="aiStatusBadge">Checking Ollama...</span>
+            <button class="btn btn-primary" id="btnAnalyzeAi" disabled>Analyze with Qwen AI Analyst</button>
+          </div>
+        </div>
+        <div class="ai-disclaimer mb-12">
+          Explanatory assistant only: treat AI interpretations as triage guidance, not authoritative security decisions or ground truth.
+        </div>
+        <div id="aiAnalysisArea">
+          <div class="empty-state">Run <strong>Classify Connection</strong> first, then click <strong>Analyze with Qwen AI Analyst</strong> to generate a structured 4-section investigation brief.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Batch CSV Traffic Scanner</div>
+            <div class="card-sub">Upload a CIC-IDS2017-formatted CSV file (up to 5,000 rows per scan)</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="csvFileInput" accept=".csv" />
+            <button class="btn btn-primary" id="btnScanCsv">Scan CSV</button>
+          </div>
+        </div>
+        <div id="batchResultArea">
+          <div class="empty-state">Upload a CSV file containing network flow features to detect malicious traffic in bulk.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ALERTS & THREAT LOG -->
+    <section class="tab-panel" id="tab-alerts">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Suspicious Activity Alerts &amp; Threat Log</div>
+            <div class="card-sub">Persisted in SQLite — tracks attacks and One-Class SVM anomalies</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="alertSeverityFilter">
+              <option value="ALL">All Severities</option>
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="HIGH">HIGH</option>
+              <option value="MEDIUM">MEDIUM</option>
+            </select>
+            <button class="btn btn-primary" id="btnSimulateAlerts">Simulate 12 Flows</button>
+            <button class="btn" id="btnRefreshAlerts">Refresh</button>
+            <button class="btn btn-danger" id="btnClearAlerts">Clear Log</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="alertsTable">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Flow ID</th>
+                <th>Source</th>
+                <th>True Label</th>
+                <th>Verdict</th>
+                <th>Severity</th>
+                <th>SVM Score</th>
+                <th>Anomaly</th>
+                <th>Dst Port</th>
+                <th>Flow Bytes/s</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: LIVE MONITOR (Step 4B-7) -->
+    <section class="tab-panel" id="tab-live">
+      <div class="card mb-18">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Authorized Live Network Monitor</div>
+            <div class="card-sub">Header-metadata flow capture scored by frozen Step 20K SVM pipelines · No payload retention</div>
+          </div>
+          <div class="live-pill-group">
+            <span class="status-pill live-pill-stopped" id="liveRunBadge"><span class="status-dot"></span>STOPPED</span>
+            <span class="status-pill ai-status-off" id="liveAdminBadge">Checking Privilege...</span>
+            <span class="status-pill live-pill-privacy" id="livePayloadBadge">Payload Retention: OFF</span>
+            <span class="status-pill live-pill-privacy" id="liveAlertLogBadge">Alert Logging: OFF</span>
+          </div>
+        </div>
+
+        <div class="ai-disclaimer mb-12">
+          Model predictions only: <strong>ATTACK</strong> and <strong>ANOMALY</strong> counters reflect frozen SVM outputs and are <strong>not</strong> proof of confirmed intrusions. Capture only on network interfaces you own or are authorized to monitor.
+        </div>
+
+        <div id="liveBanner" class="live-banner mb-12" style="display:none;"></div>
+
+        <div class="live-controls-grid mb-12">
+          <div class="field">
+            <label for="liveInterfaceSelect">Network Interface</label>
+            <select id="liveInterfaceSelect" autocomplete="off">
+              <option value="">Loading interfaces...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="liveModelSelect">Frozen Supervised Model</label>
+            <select id="liveModelSelect">
+              <option value="primary_linear_kernel_svc" selected>Primary Linear-kernel SVC</option>
+              <option value="secondary_linear_svm">Secondary LinearSVC</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="liveIdleTimeout">Idle Timeout (sec)</label>
+            <input type="number" id="liveIdleTimeout" min="1" max="600" step="1" value="120" />
+          </div>
+          <div class="field">
+            <label for="liveBpfFilter">BPF Filter</label>
+            <input type="text" id="liveBpfFilter" value="ip or ip6" placeholder="ip or ip6" />
+          </div>
+        </div>
+
+        <div class="live-action-row">
+          <label class="live-checkbox">
+            <input type="checkbox" id="liveLogAlerts" autocomplete="off" />
+            <span>Log flagged flows to <code>alerts.db</code> (off by default)</span>
+          </label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="card-sub mono" id="livePollLabel">Polling: paused</span>
+            <button class="btn" id="btnLiveRefreshIfaces">Refresh Interfaces</button>
+            <button class="btn btn-primary" id="btnLiveStart" disabled>Start Capture</button>
+            <button class="btn btn-danger" id="btnLiveStop" disabled>Stop Capture</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4" id="liveKpiCards">
+        <div class="card">
+          <div class="kpi-label">Captured Packets</div>
+          <div class="kpi-value kpi-accent">0</div>
+          <div class="kpi-meta">0 enqueued · 0 unsupported</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Processed Flows</div>
+          <div class="kpi-value kpi-green">0</div>
+          <div class="kpi-meta">0 active · queue 0 / 2048</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Attack / Anomaly Predictions</div>
+          <div class="kpi-value kpi-red">0 / 0</div>
+          <div class="kpi-meta">Frozen model outputs (not confirmed)</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Drops / Out-of-Order / Errors</div>
+          <div class="kpi-value">0 / 0 / 0</div>
+          <div class="kpi-meta">Capture pipeline health</div>
+        </div>
+      </div>
+
+      <div class="card mb-18">
+        <div class="live-session-strip" id="liveSessionStrip">
+          <span><strong>Interface:</strong> —</span>
+          <span><strong>Filter:</strong> —</span>
+          <span><strong>Model:</strong> primary_linear_kernel_svc</span>
+          <span><strong>Started:</strong> —</span>
+          <span><strong>Stopped:</strong> —</span>
+          <span><strong>Elapsed:</strong> —</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Live Flows</div>
+            <div class="card-sub">Newest first · Undefined zero-duration flow rates are displayed as <code>—</code></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="liveFlagFilter">
+              <option value="all">All Flows</option>
+              <option value="flagged">Flagged Only (Attack / Anomaly)</option>
+            </select>
+            <select id="liveLimitSelect">
+              <option value="25">25 rows</option>
+              <option value="50" selected>50 rows</option>
+              <option value="100">100 rows</option>
+              <option value="200">200 rows</option>
+            </select>
+            <button class="btn" id="btnLiveRefreshNow">Refresh Now</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="liveFlowsTable">
+            <thead>
+              <tr>
+                <th>Flow ID</th>
+                <th>Endpoints</th>
+                <th>Proto</th>
+                <th>Packets</th>
+                <th>Duration</th>
+                <th>Verdict</th>
+                <th>Severity</th>
+                <th>SVM Score</th>
+                <th>One-Class</th>
+                <th>Flow Bytes/s</th>
+                <th>Flow Packets/s</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="11" class="empty-state">No live flows recorded yet. Select an authorized interface and start capture from an elevated server.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

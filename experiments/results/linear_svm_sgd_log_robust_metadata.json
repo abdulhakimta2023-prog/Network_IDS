@@ -1,0 +1,53 @@
+{
+  "experiment": "linear_svm_sgd_log_robust",
+  "algorithm": "SGDClassifier",
+  "loss": "hinge",
+  "training_partition": "internal_train",
+  "validation_partition": "internal_validation",
+  "test_used": false,
+  "feature_count": 67,
+  "training_rows": 1403902,
+  "validation_rows": 247747,
+  "batch_size": 8192,
+  "epochs_requested": 5,
+  "best_epoch": 5,
+  "best_validation_average_precision": 0.98857411362001,
+  "class_weights": {
+    "0": 0.5962020467635095,
+    "1": 3.0986973085361385
+  },
+  "random_seed": 42,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "validation_average_precision": 0.9759624286098396,
+      "batches": 172,
+      "epoch_seconds": 0.57
+    },
+    {
+      "epoch": 2,
+      "validation_average_precision": 0.9813168370563161,
+      "batches": 172,
+      "epoch_seconds": 0.46
+    },
+    {
+      "epoch": 3,
+      "validation_average_precision": 0.9846180899733759,
+      "batches": 172,
+      "epoch_seconds": 0.48
+    },
+    {
+      "epoch": 4,
+      "validation_average_precision": 0.9869032885952194,
+      "batches": 172,
+      "epoch_seconds": 0.46
+    },
+    {
+      "epoch": 5,
+      "validation_average_precision": 0.98857411362001,
+      "batches": 172,
+      "epoch_seconds": 0.47
+    }
+  ],
+  "total_training_seconds": 2.63
+}
